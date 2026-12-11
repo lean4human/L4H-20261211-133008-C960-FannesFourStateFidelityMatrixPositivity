@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-133008-C960-FannesFourStateFidelityMatrixPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an ensemble of four quantum states, define the Uhlmann fidelity and the weighted fidelity matrix.\n\n$$\nF(\\rho,\\sigma)=\\bigl(\\operatorname{Tr}\\sqrt{\\sqrt{\\rho}\\,\\sigma\\,\\sqrt{\\rho}}\\bigr)^2,\n\\qquad\n[C_F]_{ij}=\\sqrt{p_i p_j}\\,F(\\rho_i,\\rho_j).\n$$\n\nIs $C_F$ positive semidefinite for every such ensemble? The Lean target is the negative answer, that there exists an ensemble for which $C_F$ fails to be positive semidefinite.",
+          "title": "The four-state fidelity matrix conjecture",
+          "value": "The counterexample locates the first ensemble size at which the fidelity matrix can lose positive semidefiniteness. Four mixed states in dimension three suffice."
+        },
+        "zh": {
+          "statement": "对由四个量子态组成的系综，定义 Uhlmann 保真度和加权保真度矩阵。\n\n$$\nF(\\rho,\\sigma)=\\bigl(\\operatorname{Tr}\\sqrt{\\sqrt{\\rho}\\,\\sigma\\,\\sqrt{\\rho}}\\bigr)^2,\n\\qquad\n[C_F]_{ij}=\\sqrt{p_i p_j}\\,F(\\rho_i,\\rho_j).\n$$\n\n对每个这样的系综，$C_F$ 是否都半正定？Lean 目标表述否定答案，即存在一个系综使 $C_F$ 失去半正定性。",
+          "title": "四态保真度矩阵的半正定性猜想",
+          "value": "反例确定了保真度矩阵可能失去半正定性的最小系综规模。三维空间中的四个混合态已经足够。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Fannes",
+          "Fernando de Melo",
+          "Wojciech Roga",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section Four, first paragraph on page eighteen, after the proof of Proposition Six and before Figure Three.",
+        "path": "README.md",
+        "prior_credit": "The four authors suggest positivity for four mixed states. They establish positivity for three states by an entrywise product and prove it for pure-state ensembles and qubit ensembles in Propositions Six and Seven, respectively.",
+        "revision": "ae293181dfdeac84c58bc9aa02e09f7fa1dc3198",
+        "sha256": "d944c5b2b5e312993dba11e96f090995256b820a42be110308c1ccd076ae2605"
+      },
+      "state": "preparing",
+      "target_digest": "921ea6e4688a9f62d01d100cad8d60b2cd97fb2f36c5326e98467e61cfadb29b"
+    }
+  }
 }
