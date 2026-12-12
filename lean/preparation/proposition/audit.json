@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. A zero-dimensional matrix has trace zero.",
+      "clause": "dimension-and-state-count",
+      "conclusion": "For every admissible ensemble in the common dimension the weighted matrix must be positive semidefinite.",
+      "definitions": "The dimension labels both axes of each complex state matrix. The four-element index labels the ensemble.",
+      "dependencies": "Mathlib supplies natural numbers, finite index types and finite square complex matrices.",
+      "hypotheses": "Positive dimension is required along with the density matrix and normalized probability conditions.",
+      "nonvacuity": "Four copies of the two-dimensional maximally mixed state with equal weights satisfy the domain assumptions.",
+      "quantifiers": "The target ranges over every positive natural dimension and every family of four states and four real weights.",
+      "scope_and_credit": "The first paragraph on page eighteen discusses four mixed states. The surrounding paper treats finite-dimensional ensembles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assumptions admit rank-one states and singular mixed states.",
+      "clause": "density-matrices",
+      "conclusion": "The four valid density matrices supply the input to every pairwise fidelity computation.",
+      "definitions": "A complex finite-dimensional density matrix is positive semidefinite and has trace one.",
+      "dependencies": "Mathlib supplies matrix trace and positive semidefiniteness of complex matrices.",
+      "hypotheses": "Both tests are conjoined for each index, with the trace equality in the complex field.",
+      "nonvacuity": "A normalized rank-one projection or the identity divided by the positive dimension is a valid density matrix.",
+      "quantifiers": "The positive semidefinite and trace-one requirements apply to every one of the four indexed matrices.",
+      "scope_and_credit": "The source question concerns mixed density states. Proposition Six also covers the pure-state case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight gives a zero row and column. All boundary weights are allowed.",
+      "clause": "ensemble-probabilities",
+      "conclusion": "The same weights enter the matrix through the square root of each corresponding pairwise product.",
+      "definitions": "Each of the four weights is nonnegative and the finite sum of the four weights equals one.",
+      "dependencies": "Mathlib supplies finite sums, real order and the real square root.",
+      "hypotheses": "The upper bound of one for each weight follows from normalization and nonnegativity of the other weights.",
+      "nonvacuity": "Assigning probability one quarter to each of the four labels gives an admissible choice.",
+      "quantifiers": "The target ranges over one real weight per label and over the entire normalized probability simplex.",
+      "scope_and_credit": "The convention on page two is specialized to the four-state ensemble discussed on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both square roots exist for singular states and for sandwiches with zero eigenvalues.",
+      "clause": "uhlmann-fidelity",
+      "conclusion": "Squaring the trace gives the fidelity factor in the corresponding matrix entry.",
+      "definitions": "The trace of the positive square root of the sandwich is real and nonnegative, so taking its real part and squaring gives Equation Eight.",
+      "dependencies": "Mathlib provides the matrix square root from continuous functional calculus, matrix trace and complex real part.",
+      "hypotheses": "The density hypotheses ensure that the first matrix root is positive and the sandwich is positive semidefinite.",
+      "nonvacuity": "Identical density states have fidelity one. Orthogonal pure states in dimension two have fidelity zero.",
+      "quantifiers": "Fidelity is evaluated for every ordered pair of the four density matrices.",
+      "scope_and_credit": "Equation Eight of the first version gives the squared trace convention used by the four authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights give zero rows and columns. The diagonal entries equal the corresponding probabilities.",
+      "clause": "weighted-matrix",
+      "conclusion": "The resulting four-by-four matrix is the matrix whose positive semidefiniteness is asserted.",
+      "definitions": "Each complex entry embeds the real product of the square root of the probability product and the squared trace fidelity.",
+      "dependencies": "Mathlib provides finite complex matrices, real square roots and the real-to-complex embedding.",
+      "hypotheses": "Nonnegative real probabilities ensure that their pairwise products are nonnegative.",
+      "nonvacuity": "For four equal states and equal weights the matrix is the all-ones matrix times one quarter.",
+      "quantifiers": "The two matrix indices independently range over the four ensemble labels.",
+      "scope_and_credit": "Page seventeen displays the weighting for pure states and page eighteen discusses the fidelity matrix for mixed ensembles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are covered at both square roots. Invertibility is unnecessary.",
+      "clause": "matrix-square-roots",
+      "conclusion": "The two matrix square roots reproduce the trace expression that is squared to obtain fidelity.",
+      "definitions": "The continuous functional calculus square root of a positive semidefinite matrix is its positive semidefinite square root.",
+      "dependencies": "The finite complex matrix order and operator norm scopes support continuous functional calculus.",
+      "hypotheses": "The first root is self-adjoint and the sandwich is a positive semidefinite congruence of the second state.",
+      "nonvacuity": "The positive semidefinite square root of a rank-one orthogonal projection is the projection itself.",
+      "quantifiers": "For each pair the construction takes the square root of the first density matrix and of the resulting sandwich.",
+      "scope_and_credit": "Equation Eight uses the positive sandwich under the outer square root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target covers pure and qubit cases, singular mixed states, repeated states and weights on the boundary.",
+      "clause": "universal-positivity",
+      "conclusion": "The final predicate asserts universal positive semidefiniteness, in the direction suggested by the authors.",
+      "definitions": "The asserted positivity is positive semidefiniteness of the weighted matrix of squared trace fidelities.",
+      "dependencies": "Mathlib matrix positive semidefiniteness expresses Hermitian positivity through the quadratic form.",
+      "hypotheses": "Admissibility requires a positive dimension, four density matrices and a normalized nonnegative real weight vector.",
+      "nonvacuity": "Four copies of the maximally mixed qubit state with uniform weights satisfy all premises.",
+      "quantifiers": "The universal quantifiers bind every positive finite dimension, four-state family and allowed weights.",
+      "scope_and_credit": "The four authors suggest this positivity on page eighteen. Conjecture One on page ten concerns a three-state root-fidelity entropy bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6249bfc8d08c6f8f46b705c0efad982f211623c7a72c4bd8122b741bd8caba58",
+  "repository": "lean4human/L4H-20261211-133008-C960-FannesFourStateFidelityMatrixPositivity",
+  "reviewer_operation": "site-review-U_SnOQv_3VTyjqMEUwapK2gcLN1ofGwy-cVJsLLkMxU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of page eighteen suggests the positive semidefiniteness of the weighted fidelity matrix for four mixed states. The target includes the common finite complex dimension, four density matrices, all normalized nonnegative weights, the squared trace fidelity from Equation Eight, the pairwise probability scaling and the universal matrix conclusion. Pure states and qubits are covered by the results of Propositions Six and Seven. The three-state root-fidelity entropy conjecture on page ten and the failure reported for five or more mixed states have separate scopes.",
+  "source_digest": "4f92fc3ba3a0cae22b3e951d8447a3896e4d70e26013ed4afebd7a1783ed146b",
+  "target_id": "proposition"
+}

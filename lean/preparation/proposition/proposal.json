@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$, the four $\\rho_i$ are positive semidefinite complex matrices of trace one on $\\mathbb C^d$.",
+      "id": "dimension-and-state-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ : Fin 4 → Matrix (Fin d) (Fin d) ℂ) (p : Fin 4 → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $d$, the four $\\rho_i$ are positive semidefinite complex matrices of trace one on $\\mathbb C^d$.",
+      "id": "density-matrices",
+      "lean_fragment": "    0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real weights satisfy $p_i\\geq 0$ and $\\sum_{i=1}^4p_i=1$.",
+      "id": "ensemble-probabilities",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ : Fin 4 → Matrix (Fin d) (Fin d) ℂ) (p : Fin 4 → ℝ),\n    0 < d →\n    (∀ i, (ρ i).PosSemidef ∧ (ρ i).trace = 1) →\n    (∀ i, 0 ≤ p i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F(\\rho,\\sigma)=\\bigl(\\operatorname{Tr}\\sqrt{\\sqrt{\\rho}\\,\\sigma\\,\\sqrt{\\rho}}\\bigr)^2,",
+      "id": "uhlmann-fidelity",
+      "lean_fragment": "    let fidelityMatrix : Matrix (Fin 4) (Fin 4) ℂ := fun i j =>\n      let rootρ := CFC.sqrt (ρ i)\n      let rootFidelity : ℝ := (Matrix.trace (CFC.sqrt (rootρ * ρ j * rootρ))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[C_F]_{ij}=\\sqrt{p_i p_j}\\,F(\\rho_i,\\rho_j).",
+      "id": "weighted-matrix",
+      "lean_fragment": "    (∑ i, p i) = 1 →\n    let fidelityMatrix : Matrix (Fin 4) (Fin 4) ℂ := fun i j =>\n      let rootρ := CFC.sqrt (ρ i)\n      let rootFidelity : ℝ := (Matrix.trace (CFC.sqrt (rootρ * ρ j * rootρ))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Matrix square roots are the positive semidefinite square roots.",
+      "id": "matrix-square-roots",
+      "lean_fragment": "    let fidelityMatrix : Matrix (Fin 4) (Fin 4) ℂ := fun i j =>\n      let rootρ := CFC.sqrt (ρ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $C_F$ positive semidefinite for every such ensemble? The Lean target states that $C_F$ is positive semidefinite for every such ensemble.",
+      "id": "universal-positivity",
+      "lean_fragment": "\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ : Fin 4 → Matrix (Fin d) (Fin d) ℂ) (p : Fin 4 → ℝ),\n    0 < d →\n    (∀ i, (ρ i).PosSemidef ∧ (ρ i).trace = 1) →\n    (∀ i, 0 ≤ p i) →\n    (∑ i, p i) = 1 →\n    let fidelityMatrix : Matrix (Fin 4) (Fin 4) ℂ := fun i j =>\n      let rootρ := CFC.sqrt (ρ i)\n      let rootFidelity : ℝ := (Matrix.trace (CFC.sqrt (rootρ * ρ j * rootρ))).re\n      ((Real.sqrt (p i * p j) * rootFidelity ^ 2 : ℝ) : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-946ec2c8d6d4a306fd2dcc02cbf36b442e17412e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the universal positivity conjecture for four complex density matrices on one finite-dimensional space and all normalized nonnegative real probability weights. Singular states and zero weights are included.",
+      "credit": "Mark Fannes, Fernando de Melo, Wojciech Roga and Karol Życzkowski propose four-state positivity on page eighteen of the first arXiv version. The same paper establishes positivity for three states and separately proves it for pure-state and qubit ensembles.",
+      "motivation": "The paper establishes positivity of the weighted fidelity matrix for three states and asks whether it extends to four mixed states in arbitrary finite dimension. Each entry uses Uhlmann fidelity in the squared trace convention, multiplied by the square root of the product of the two ensemble probabilities.",
+      "statement": "For an ensemble of four quantum states, define the Uhlmann fidelity and the weighted fidelity matrix.\n\n$$\nF(\\rho,\\sigma)=\\bigl(\\operatorname{Tr}\\sqrt{\\sqrt{\\rho}\\,\\sigma\\,\\sqrt{\\rho}}\\bigr)^2,\n\\qquad\n[C_F]_{ij}=\\sqrt{p_i p_j}\\,F(\\rho_i,\\rho_j).\n$$\n\nIs $C_F$ positive semidefinite for every such ensemble? The Lean target states that $C_F$ is positive semidefinite for every such ensemble.",
+      "title": "The four-state fidelity matrix conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述四态加权保真度矩阵的全称半正定性猜想，量化同一有限维复空间上的四个密度矩阵及所有归一的非负实概率权重，涵盖奇异态和零权重。",
+      "credit": "Mark Fannes、Fernando de Melo、Wojciech Roga 与 Karol Życzkowski 在论文第一版第十八页提出四态半正定性猜想。同一论文确立三态情形，并分别证明纯态系综和量子比特系综的半正定性。",
+      "motivation": "论文确立了三态系综的加权保真度矩阵半正定性，并询问它是否推广到任意有限维空间中的四个混合态。矩阵条目采用迹平方约定的 Uhlmann 保真度，并乘以对应两个概率的乘积的平方根。",
+      "statement": "对由四个量子态组成的系综，定义 Uhlmann 保真度和加权保真度矩阵。\n\n$$\nF(\\rho,\\sigma)=\\bigl(\\operatorname{Tr}\\sqrt{\\sqrt{\\rho}\\,\\sigma\\,\\sqrt{\\rho}}\\bigr)^2,\n\\qquad\n[C_F]_{ij}=\\sqrt{p_i p_j}\\,F(\\rho_i,\\rho_j).\n$$\n\n对每个这样的系综，$C_F$ 是否都半正定？Lean 目标断言每个这样的系综的 $C_F$ 均为半正定。",
+      "title": "四态保真度矩阵的半正定性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-133008-C960-FannesFourStateFidelityMatrixPositivity",
+  "review_scope": {
+    "boundary_cases": "The formula includes singular states, repeated states, vanishing weights and dimension one. The pure-state case follows from Proposition Six.",
+    "correspondence": {
+      "conclusion": "For every admissible four-state ensemble, the probability-weighted fidelity matrix is positive semidefinite.",
+      "correspondence": "The finite index types specify the dimension and four labels, the square roots and trace implement the fidelity and weighting, and the final predicate expresses positive semidefiniteness.",
+      "definitions": "The squared trace of the positive square root of the density matrix sandwich is the Uhlmann fidelity. Each matrix entry multiplies it by the square root of the product of the probabilities.",
+      "hypotheses": "All four states are complex positive semidefinite matrices of trace one in a common positive finite dimension. The four real weights are nonnegative and normalized.",
+      "reviewer": "site-review-U_SnOQv_3VTyjqMEUwapK2gcLN1ofGwy-cVJsLLkMxU",
+      "scope": "The four-state question stands in Section Four. Propositions Six and Seven treat pure-state and qubit ensembles respectively. Conjecture One is the three-state root-fidelity Holevo bound.",
+      "source_statement": "The first paragraph of page eighteen in Section Four suggests positive semidefiniteness of the fidelity matrix for four mixed states."
+    },
+    "dependencies": "Mathlib supplies finite complex matrices, trace, continuous functional calculus, real square root and the matrix positive semidefinite predicate.",
+    "domains": "The dimension is a positive natural number, the matrices act on a common finite complex space, and the probabilities are real.",
+    "nonvacuity": "The ensemble of four identical maximally mixed qubit states with uniform weights satisfies the hypotheses and yields a defined matrix.",
+    "preparer": "site-publication-946ec2c8d6d4a306fd2dcc02cbf36b442e17412e",
+    "reviewer": "site-review-U_SnOQv_3VTyjqMEUwapK2gcLN1ofGwy-cVJsLLkMxU",
+    "source_sha256": "4f92fc3ba3a0cae22b3e951d8447a3896e4d70e26013ed4afebd7a1783ed146b",
+    "target_digest": "d32c2f553b021260a27ccf4c3ccc87cd5e94eb5b45f7281961943b9e2f242bad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Fannes",
+      "Fernando de Melo",
+      "Wojciech Roga",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section Four, first paragraph on page eighteen, after the proof of Proposition Six and before Figure Three.",
+    "path": "README.md",
+    "prior_credit": "The four authors suggest positivity for four mixed states. They establish positivity for three states by an entrywise product and prove it for pure-state ensembles and qubit ensembles in Propositions Six and Seven, respectively.",
+    "revision": "946ec2c8d6d4a306fd2dcc02cbf36b442e17412e",
+    "sha256": "4f92fc3ba3a0cae22b3e951d8447a3896e4d70e26013ed4afebd7a1783ed146b"
+  },
+  "source_digest": "4f92fc3ba3a0cae22b3e951d8447a3896e4d70e26013ed4afebd7a1783ed146b",
+  "sources": {
+    "README.md": {
+      "sha256": "4f92fc3ba3a0cae22b3e951d8447a3896e4d70e26013ed4afebd7a1783ed146b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder Matrix.Norms.L2Operator CStarAlgebra\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ : Fin 4 → Matrix (Fin d) (Fin d) ℂ) (p : Fin 4 → ℝ),\n    0 < d →\n    (∀ i, (ρ i).PosSemidef ∧ (ρ i).trace = 1) →\n    (∀ i, 0 ≤ p i) →\n    (∑ i, p i) = 1 →\n    let fidelityMatrix : Matrix (Fin 4) (Fin 4) ℂ := fun i j =>\n      let rootρ := CFC.sqrt (ρ i)\n      let rootFidelity : ℝ := (Matrix.trace (CFC.sqrt (rootρ * ρ j * rootρ))).re\n      ((Real.sqrt (p i * p j) * rootFidelity ^ 2 : ℝ) : ℂ)\n    fidelityMatrix.PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "d32c2f553b021260a27ccf4c3ccc87cd5e94eb5b45f7281961943b9e2f242bad"
+  },
+  "target_id": "proposition"
+}
